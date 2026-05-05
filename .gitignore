@@ -25,3 +25,6 @@ pnpm-debug.log*
 # IDE
 .idea/
 .vscode/
+
+# Accidental duplicate lockfiles (e.g. "package-lock 2.json")
+**/package-lock *2*.json
