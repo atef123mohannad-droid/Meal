@@ -1,5 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { getContacts, markContactRead } from '../../api';
+import { CONTACT_SUBMITTED_EVENT } from '../../lib/contactEvents';
 import { useTheme } from '../../context/ThemeContext';
 import LoadingSpinner from '../../components/ui/LoadingSpinner';
 import EmptyState from '../../components/ui/EmptyState';
@@ -9,21 +10,52 @@ export default function ContactsPage() {
   const { isDark } = useTheme();
   const [contacts, setContacts] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [refreshing, setRefreshing] = useState(false);
   const [selected, setSelected] = useState(null);
+
+  const loadContacts = useCallback(async ({ silent = false } = {}) => {
+    if (silent) setRefreshing(true);
+    else setLoading(true);
+    try {
+      const res = await getContacts();
+      const list = res.data.data || [];
+      setContacts(list);
+      setSelected((prev) =>
+        prev ? list.find((c) => c._id === prev._id) ?? prev : null
+      );
+    } catch {
+      toast.error('Failed to load messages');
+    } finally {
+      setLoading(false);
+      setRefreshing(false);
+    }
+  }, []);
 
   useEffect(() => {
     document.title = 'Messages — Tasty Admin';
-    getContacts()
-      .then((res) => setContacts(res.data.data || []))
-      .catch(() => toast.error('Failed to load messages'))
-      .finally(() => setLoading(false));
-  }, []);
+    loadContacts({ silent: false });
+  }, [loadContacts]);
+
+  useEffect(() => {
+    const onSubmitted = () => loadContacts({ silent: true });
+    const onVisible = () => {
+      if (document.visibilityState === 'visible') loadContacts({ silent: true });
+    };
+    window.addEventListener(CONTACT_SUBMITTED_EVENT, onSubmitted);
+    document.addEventListener('visibilitychange', onVisible);
+    return () => {
+      window.removeEventListener(CONTACT_SUBMITTED_EVENT, onSubmitted);
+      document.removeEventListener('visibilitychange', onVisible);
+    };
+  }, [loadContacts]);
 
   const handleRead = async (id) => {
     try {
       await markContactRead(id);
       setContacts((prev) => prev.map((c) => (c._id === id ? { ...c, isRead: true } : c)));
-    } catch {}
+    } catch (e) {
+      console.error(e);
+    }
   };
 
   const handleSelect = (contact) => {
@@ -44,12 +76,22 @@ export default function ContactsPage() {
             </span>
           )}
         </h1>
-        <p className={`mt-1 ${isDark ? 'text-gray-400' : 'text-gray-600'}`}>
-          {contacts.length} total contact submissions
-        </p>
+        <div className={`mt-1 flex flex-wrap items-center gap-x-4 gap-y-2 ${isDark ? 'text-gray-400' : 'text-gray-600'}`}>
+          <span>{contacts.length} total contact submissions</span>
+          <button
+            type="button"
+            onClick={() => loadContacts({ silent: true })}
+            disabled={loading || refreshing}
+            className={`text-sm font-medium underline-offset-2 hover:underline disabled:opacity-50 ${
+              isDark ? 'text-red-400' : 'text-red-600'
+            }`}
+          >
+            {refreshing ? 'Refreshing…' : 'Refresh'}
+          </button>
+        </div>
       </div>
 
-      {loading ? (
+      {loading && contacts.length === 0 ? (
         <LoadingSpinner />
       ) : contacts.length === 0 ? (
         <EmptyState icon="✉️" title="No messages yet" desc="Contact form submissions will appear here." />

@@ -16,7 +16,7 @@ export default function AdminLoginPage() {
   useEffect(() => {
     document.title = 'Admin Login — Tasty';
     if (isAuthenticated) navigate('/admin/dashboard');
-  }, [isAuthenticated]);
+  }, [isAuthenticated, navigate]);
 
   const validate = () => {
     const e = {};

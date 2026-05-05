@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { submitContact } from '../../api';
+import { CONTACT_SUBMITTED_EVENT } from '../../lib/contactEvents';
 import { useTheme } from '../../context/ThemeContext';
 import toast from 'react-hot-toast';
 
@@ -43,6 +44,7 @@ export default function ContactPage() {
     setSubmitting(true);
     try {
       await submitContact(form);
+      window.dispatchEvent(new CustomEvent(CONTACT_SUBMITTED_EVENT));
       toast.success('Message sent! We\'ll get back to you soon. 🎉');
       setForm(INITIAL_FORM);
     } catch {

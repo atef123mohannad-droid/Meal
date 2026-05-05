@@ -1,11 +1,13 @@
 import { useTheme } from '../../context/ThemeContext';
 import { Link } from 'react-router-dom';
+import { resolvePublicUrl } from '../../lib/resolvePublicUrl';
 
 /** Reusable card for displaying a menu item */
 export default function MenuCard({ item, to }) {
   const { isDark } = useTheme();
   const fallbackImage = '/images/menu/placeholder.svg';
-  const imageUrl = item.image && String(item.image).trim() ? item.image : fallbackImage;
+  const imageUrl =
+    item.image && String(item.image).trim() ? resolvePublicUrl(item.image) : fallbackImage;
   const isClickable = Boolean(to);
   const Wrapper = isClickable ? Link : 'div';
 
@@ -22,6 +24,7 @@ export default function MenuCard({ item, to }) {
         <img
           src={imageUrl}
           alt={item.name}
+          referrerPolicy="no-referrer"
           loading="lazy"
           onError={(e) => {
             if (e.currentTarget.src.endsWith(fallbackImage)) return;

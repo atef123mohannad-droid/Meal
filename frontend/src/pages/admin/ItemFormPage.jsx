@@ -5,6 +5,7 @@ import { useTheme } from '../../context/ThemeContext';
 import LoadingSpinner from '../../components/ui/LoadingSpinner';
 import toast from 'react-hot-toast';
 import { PhotoIcon } from '@heroicons/react/24/outline';
+import { resolvePublicUrl } from '../../lib/resolvePublicUrl';
 
 const INIT_FORM = {
   name: '', description: '', price: '', category: '',
@@ -51,7 +52,7 @@ export default function ItemFormPage() {
         .catch(() => toast.error('Failed to load item'))
         .finally(() => setFetching(false));
     }
-  }, [id]);
+  }, [id, isEdit]);
 
   const validate = () => {
     const e = {};
@@ -127,7 +128,12 @@ export default function ItemFormPage() {
           >
             {imagePreview ? (
               <div className="relative h-48">
-                <img src={imagePreview} alt="Preview" className="w-full h-full object-cover" />
+                <img
+                  src={resolvePublicUrl(imagePreview)}
+                  alt="Preview"
+                  referrerPolicy="no-referrer"
+                  className="w-full h-full object-cover"
+                />
                 <div className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 hover:opacity-100 transition">
                   <p className="text-white text-sm">Click to change image</p>
                 </div>

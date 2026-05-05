@@ -4,6 +4,7 @@ import { getMenuItem } from '../../api';
 import { useTheme } from '../../context/ThemeContext';
 import LoadingSpinner from '../../components/ui/LoadingSpinner';
 import EmptyState from '../../components/ui/EmptyState';
+import { resolvePublicUrl } from '../../lib/resolvePublicUrl';
 
 export default function MenuItemPage() {
   const { id } = useParams();
@@ -33,7 +34,8 @@ export default function MenuItemPage() {
     );
   }
 
-  const imageUrl = item.image && String(item.image).trim() ? item.image : fallbackImage;
+  const imageUrl =
+    item.image && String(item.image).trim() ? resolvePublicUrl(item.image) : fallbackImage;
 
   return (
     <div className="min-h-screen pt-24 pb-16">
@@ -49,6 +51,7 @@ export default function MenuItemPage() {
             <img
               src={imageUrl}
               alt={item.name}
+              referrerPolicy="no-referrer"
               className="w-full h-full object-cover"
               onError={(e) => {
                 if (e.currentTarget.src.endsWith(fallbackImage)) return;

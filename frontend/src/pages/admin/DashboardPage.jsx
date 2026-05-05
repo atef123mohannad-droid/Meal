@@ -1,6 +1,7 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { getMenuItems, getCategories, getContacts } from '../../api';
+import { CONTACT_SUBMITTED_EVENT } from '../../lib/contactEvents';
 import { useTheme } from '../../context/ThemeContext';
 import LoadingSpinner from '../../components/ui/LoadingSpinner';
 
@@ -9,25 +10,49 @@ export default function DashboardPage() {
   const [stats, setStats] = useState(null);
   const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    document.title = 'Dashboard — Tasty Admin';
-    Promise.all([getMenuItems({}), getCategories(), getContacts()])
-      .then(([items, cats, contacts]) => {
-        const allItems = items.data.data || [];
-        setStats({
-          totalItems: allItems.length,
-          available: allItems.filter((i) => i.isAvailable).length,
-          categories: (cats.data.data || []).length,
-          messages: (contacts.data.data || []).length,
-          unread: (contacts.data.data || []).filter((c) => !c.isRead).length,
-          featured: allItems.filter((i) => i.isFeatured).length,
-        });
-      })
-      .catch(console.error)
-      .finally(() => setLoading(false));
+  const loadStats = useCallback(async () => {
+    setLoading(true);
+    try {
+      const [items, cats, contacts] = await Promise.all([
+        getMenuItems({}),
+        getCategories(),
+        getContacts(),
+      ]);
+      const allItems = items.data.data || [];
+      setStats({
+        totalItems: allItems.length,
+        available: allItems.filter((i) => i.isAvailable).length,
+        categories: (cats.data.data || []).length,
+        messages: (contacts.data.data || []).length,
+        unread: (contacts.data.data || []).filter((c) => !c.isRead).length,
+        featured: allItems.filter((i) => i.isFeatured).length,
+      });
+    } catch (e) {
+      console.error(e);
+    } finally {
+      setLoading(false);
+    }
   }, []);
 
-  if (loading) return <LoadingSpinner />;
+  useEffect(() => {
+    document.title = 'Dashboard — Tasty Admin';
+    loadStats();
+  }, [loadStats]);
+
+  useEffect(() => {
+    const onSubmitted = () => loadStats();
+    const onVisible = () => {
+      if (document.visibilityState === 'visible') loadStats();
+    };
+    window.addEventListener(CONTACT_SUBMITTED_EVENT, onSubmitted);
+    document.addEventListener('visibilitychange', onVisible);
+    return () => {
+      window.removeEventListener(CONTACT_SUBMITTED_EVENT, onSubmitted);
+      document.removeEventListener('visibilitychange', onVisible);
+    };
+  }, [loadStats]);
+
+  if (!stats && loading) return <LoadingSpinner />;
 
   const cards = [
     { label: 'Total Menu Items', value: stats?.totalItems ?? 0, icon: '🍽️', color: 'from-red-600 to-red-700', link: '/admin/items' },

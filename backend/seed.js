@@ -16,26 +16,39 @@ const categories = [
   { name: 'Sweets', slug: 'sweets', icon: '🍰', description: 'Delightful desserts and pastries', order: 3 },
 ];
 
-// Image filename map (served by backend at /menu-images/*)
-const IMG = {
-  lambChops:      'grilled_lamb_chops_1776278536821.png',
-  salmon:         'seared_salmon_fillet_1776278555690.png',
-  risotto:        'truffle_mushroom_risotto_1776278569668.png',
-  calamari:       'crispy_calamari_1776278584373.png',
-  shawarma:       'chicken_shawarma_wrap_1776278626465.png',
-  mangoLemonade:  'mango_passion_lemonade_1776278640961.png',
-  roseLatte:      'iced_rose_latte_1776278655231.png',
-  hibiscus:       'hibiscus_mint_cooler_1776278671231.png',
-  turkishCoffee:  'turkish_coffee_1776278688965.png',
-  smoothie:       'berry_smoothie_1776278739806.png',
-  lavaCake:       'chocolate_lava_cake_1776278756971.png',
-  kunafa:         'kunafa_royale_1776278772689.png',
-  cremeBrulee:    'creme_brulee_1776278787323.png',
-  baklava:        'baklava_platter_1776278801768.png',
-  cheesecake:     'mango_cheesecake_1776278860744.png',
+// Public sample photos (local /menu-images/*.png files are not bundled in the repo)
+const SAMPLE_MENU_IMAGES = {
+  'Grilled Lamb Chops':
+    'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=900&q=80',
+  'Seared Salmon Fillet':
+    'https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=900&q=80',
+  'Truffle Mushroom Risotto':
+    'https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?auto=format&fit=crop&w=900&q=80',
+  'Crispy Calamari':
+    'https://images.unsplash.com/photo-1599084993091-1cb5c0721cc6?auto=format&fit=crop&w=900&q=80',
+  'Chicken Shawarma Wrap':
+    'https://images.unsplash.com/photo-1529006557810-274b9b2fc783?auto=format&fit=crop&w=900&q=80',
+  'Mango Passion Lemonade':
+    'https://images.unsplash.com/photo-1502741224143-90386d7f8c82?auto=format&fit=crop&w=900&q=80',
+  'Iced Rose Latte':
+    'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=900&q=80',
+  'Hibiscus Mint Cooler':
+    'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=900&q=80',
+  'Classic Turkish Coffee':
+    'https://images.unsplash.com/photo-1517487881594-2787fef5ebf7?auto=format&fit=crop&w=900&q=80',
+  'Berry Berry Smoothie':
+    'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=900&q=80',
+  'Chocolate Lava Cake':
+    'https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=900&q=80',
+  'Kunafa Royale':
+    'https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=900&q=80',
+  'Crème Brûlée':
+    'https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=900&q=80',
+  'Baklava Platter':
+    'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=900&q=80',
+  'Mango Cheesecake':
+    'https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=900&q=80',
 };
-
-const img = (filename) => `/menu-images/${filename}`;
 
 const menuItemsData = (catMap) => [
   // ── Food ──────────────────────────────────────────────────────────
@@ -44,7 +57,7 @@ const menuItemsData = (catMap) => [
     description: 'Tender lamb chops marinated in rosemary, garlic, and olive oil, grilled to perfection. Served with roasted vegetables.',
     price: 28.99,
     category: catMap['food'],
-    image: img(IMG.lambChops),
+    image: SAMPLE_MENU_IMAGES['Grilled Lamb Chops'],
     isAvailable: true,
     isFeatured: true,
     tags: ['grilled', 'meat', 'popular'],
@@ -56,7 +69,7 @@ const menuItemsData = (catMap) => [
     description: 'Atlantic salmon seared in a lemon-herb butter sauce, served with asparagus and mashed potatoes.',
     price: 24.99,
     category: catMap['food'],
-    image: img(IMG.salmon),
+    image: SAMPLE_MENU_IMAGES['Seared Salmon Fillet'],
     isAvailable: true,
     isFeatured: true,
     tags: ['seafood', 'healthy'],
@@ -68,7 +81,7 @@ const menuItemsData = (catMap) => [
     description: 'Creamy arborio rice with wild mushrooms, parmesan, and a drizzle of black truffle oil.',
     price: 19.99,
     category: catMap['food'],
-    image: img(IMG.risotto),
+    image: SAMPLE_MENU_IMAGES['Truffle Mushroom Risotto'],
     isAvailable: true,
     isFeatured: false,
     tags: ['vegetarian', 'italian'],
@@ -80,7 +93,7 @@ const menuItemsData = (catMap) => [
     description: 'Lightly breaded calamari rings fried golden, served with marinara sauce and lemon wedges.',
     price: 14.99,
     category: catMap['food'],
-    image: img(IMG.calamari),
+    image: SAMPLE_MENU_IMAGES['Crispy Calamari'],
     isAvailable: true,
     isFeatured: false,
     tags: ['starter', 'seafood', 'fried'],
@@ -92,7 +105,7 @@ const menuItemsData = (catMap) => [
     description: 'Slow-roasted spiced chicken wrapped in warm flatbread with garlic sauce, pickles, and fresh vegetables.',
     price: 13.99,
     category: catMap['food'],
-    image: img(IMG.shawarma),
+    image: SAMPLE_MENU_IMAGES['Chicken Shawarma Wrap'],
     isAvailable: true,
     isFeatured: true,
     tags: ['wrap', 'chicken', 'middle-eastern'],
@@ -106,7 +119,7 @@ const menuItemsData = (catMap) => [
     description: 'Fresh-squeezed lemonade blended with ripe mango and passion fruit, garnished with mint.',
     price: 6.99,
     category: catMap['drinks'],
-    image: img(IMG.mangoLemonade),
+    image: SAMPLE_MENU_IMAGES['Mango Passion Lemonade'],
     isAvailable: true,
     isFeatured: true,
     tags: ['cold', 'tropical', 'fresh'],
@@ -118,7 +131,7 @@ const menuItemsData = (catMap) => [
     description: 'Espresso over ice with rose syrup and silky oat milk — a floral twist on your classic latte.',
     price: 7.49,
     category: catMap['drinks'],
-    image: img(IMG.roseLatte),
+    image: SAMPLE_MENU_IMAGES['Iced Rose Latte'],
     isAvailable: true,
     isFeatured: true,
     tags: ['coffee', 'cold', 'floral'],
@@ -130,7 +143,7 @@ const menuItemsData = (catMap) => [
     description: 'Herbal hibiscus tea served over crushed ice with fresh mint, honey, and a squeeze of lime.',
     price: 5.99,
     category: catMap['drinks'],
-    image: img(IMG.hibiscus),
+    image: SAMPLE_MENU_IMAGES['Hibiscus Mint Cooler'],
     isAvailable: true,
     isFeatured: false,
     tags: ['herbal', 'cold', 'refreshing'],
@@ -142,7 +155,7 @@ const menuItemsData = (catMap) => [
     description: 'Rich, finely ground Arabic coffee brewed in a traditional copper cezve, served with lokum.',
     price: 4.99,
     category: catMap['drinks'],
-    image: img(IMG.turkishCoffee),
+    image: SAMPLE_MENU_IMAGES['Classic Turkish Coffee'],
     isAvailable: true,
     isFeatured: false,
     tags: ['hot', 'coffee', 'traditional'],
@@ -154,7 +167,7 @@ const menuItemsData = (catMap) => [
     description: 'A blend of strawberries, blueberries, raspberries, banana, and yogurt. Topped with granola.',
     price: 8.49,
     category: catMap['drinks'],
-    image: img(IMG.smoothie),
+    image: SAMPLE_MENU_IMAGES['Berry Berry Smoothie'],
     isAvailable: true,
     isFeatured: false,
     tags: ['smoothie', 'healthy', 'fruity'],
@@ -168,7 +181,7 @@ const menuItemsData = (catMap) => [
     description: 'Warm Belgian chocolate cake with a molten center, served with vanilla bean ice cream and raspberry coulis.',
     price: 10.99,
     category: catMap['sweets'],
-    image: img(IMG.lavaCake),
+    image: SAMPLE_MENU_IMAGES['Chocolate Lava Cake'],
     isAvailable: true,
     isFeatured: true,
     tags: ['chocolate', 'warm', 'popular'],
@@ -180,7 +193,7 @@ const menuItemsData = (catMap) => [
     description: 'Traditional Middle Eastern kunafa with crispy shredded phyllo, sweet cheese, and rose water syrup.',
     price: 9.99,
     category: catMap['sweets'],
-    image: img(IMG.kunafa),
+    image: SAMPLE_MENU_IMAGES['Kunafa Royale'],
     isAvailable: true,
     isFeatured: true,
     tags: ['traditional', 'middle-eastern', 'warm'],
@@ -192,7 +205,7 @@ const menuItemsData = (catMap) => [
     description: 'Classic French vanilla custard with a perfectly caramelized sugar crust. Served chilled.',
     price: 8.99,
     category: catMap['sweets'],
-    image: img(IMG.cremeBrulee),
+    image: SAMPLE_MENU_IMAGES['Crème Brûlée'],
     isAvailable: true,
     isFeatured: false,
     tags: ['french', 'classic', 'vanilla'],
@@ -204,7 +217,7 @@ const menuItemsData = (catMap) => [
     description: 'Assorted pistachio and walnut baklava layers soaked in honey syrup — 6 pieces per serving.',
     price: 7.99,
     category: catMap['sweets'],
-    image: img(IMG.baklava),
+    image: SAMPLE_MENU_IMAGES['Baklava Platter'],
     isAvailable: true,
     isFeatured: false,
     tags: ['traditional', 'nuts', 'honey'],
@@ -216,7 +229,7 @@ const menuItemsData = (catMap) => [
     description: 'No-bake New York style cheesecake topped with fresh mango compote and whipped cream.',
     price: 9.49,
     category: catMap['sweets'],
-    image: img(IMG.cheesecake),
+    image: SAMPLE_MENU_IMAGES['Mango Cheesecake'],
     isAvailable: true,
     isFeatured: false,
     tags: ['cheesecake', 'mango', 'cold'],
@@ -271,35 +284,22 @@ async function seed() {
       console.log(`📁 Categories already exist (${existingCatsCount}) — skipping category/menu seeding`);
     }
 
-    // Ensure images are set for known items (migrates older seeded docs)
-    const imageByName = {
-      'Grilled Lamb Chops': img(IMG.lambChops),
-      'Seared Salmon Fillet': img(IMG.salmon),
-      'Truffle Mushroom Risotto': img(IMG.risotto),
-      'Crispy Calamari': img(IMG.calamari),
-      'Chicken Shawarma Wrap': img(IMG.shawarma),
-      'Mango Passion Lemonade': img(IMG.mangoLemonade),
-      'Iced Rose Latte': img(IMG.roseLatte),
-      'Hibiscus Mint Cooler': img(IMG.hibiscus),
-      'Classic Turkish Coffee': img(IMG.turkishCoffee),
-      'Berry Berry Smoothie': img(IMG.smoothie),
-      'Chocolate Lava Cake': img(IMG.lavaCake),
-      'Kunafa Royale': img(IMG.kunafa),
-      'Crème Brûlée': img(IMG.cremeBrulee),
-      'Baklava Platter': img(IMG.baklava),
-      'Mango Cheesecake': img(IMG.cheesecake),
-    };
-
-    const names = Object.keys(imageByName);
+    // Ensure images are set for known items (migrates older seeded docs / broken local paths)
+    const names = Object.keys(SAMPLE_MENU_IMAGES);
     const existing = await MenuItem.find({ name: { $in: names } }).select('name image');
-    const missingOrEmpty = existing.filter((it) => !it.image || String(it.image).trim() === '');
-    if (missingOrEmpty.length > 0) {
+    const needsImage = existing.filter(
+      (it) =>
+        !it.image ||
+        String(it.image).trim() === '' ||
+        String(it.image).startsWith('/menu-images/')
+    );
+    if (needsImage.length > 0) {
       await Promise.all(
-        missingOrEmpty.map((it) =>
-          MenuItem.updateOne({ _id: it._id }, { $set: { image: imageByName[it.name] } })
+        needsImage.map((it) =>
+          MenuItem.updateOne({ _id: it._id }, { $set: { image: SAMPLE_MENU_IMAGES[it.name] } })
         )
       );
-      console.log(`🖼️  Updated images for ${missingOrEmpty.length} existing items`);
+      console.log(`🖼️  Updated images for ${needsImage.length} existing items`);
     }
 
     console.log('\n🎉 Seed completed successfully!');

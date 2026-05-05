@@ -6,10 +6,31 @@ const AuthContext = createContext();
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(() => {
     const saved = localStorage.getItem('meal_admin_user');
-    return saved ? JSON.parse(saved) : null;
+    if (!saved) return null;
+    try {
+      return JSON.parse(saved);
+    } catch {
+      localStorage.removeItem('meal_admin_user');
+      localStorage.removeItem('meal_admin_token');
+      return null;
+    }
   });
   const [token, setToken] = useState(() => localStorage.getItem('meal_admin_token'));
   const [loading, setLoading] = useState(true);
+
+  function login(tokenValue, userData) {
+    localStorage.setItem('meal_admin_token', tokenValue);
+    localStorage.setItem('meal_admin_user', JSON.stringify(userData));
+    setToken(tokenValue);
+    setUser(userData);
+  }
+
+  function logout() {
+    localStorage.removeItem('meal_admin_token');
+    localStorage.removeItem('meal_admin_user');
+    setToken(null);
+    setUser(null);
+  }
 
   useEffect(() => {
     if (token) {
@@ -21,21 +42,8 @@ export function AuthProvider({ children }) {
     } else {
       setLoading(false);
     }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-
-  const login = (tokenValue, userData) => {
-    localStorage.setItem('meal_admin_token', tokenValue);
-    localStorage.setItem('meal_admin_user', JSON.stringify(userData));
-    setToken(tokenValue);
-    setUser(userData);
-  };
-
-  const logout = () => {
-    localStorage.removeItem('meal_admin_token');
-    localStorage.removeItem('meal_admin_user');
-    setToken(null);
-    setUser(null);
-  };
 
   return (
     <AuthContext.Provider value={{ user, token, loading, login, logout, isAuthenticated: !!token }}>
@@ -44,4 +52,5 @@ export function AuthProvider({ children }) {
   );
 }
 
+// eslint-disable-next-line react-refresh/only-export-components
 export const useAuth = () => useContext(AuthContext);

@@ -6,6 +6,7 @@ import LoadingSpinner from '../../components/ui/LoadingSpinner';
 import EmptyState from '../../components/ui/EmptyState';
 import toast from 'react-hot-toast';
 import { PencilSquareIcon, TrashIcon } from '@heroicons/react/24/outline';
+import { resolvePublicUrl } from '../../lib/resolvePublicUrl';
 
 export default function AdminItemsPage() {
   const { isDark } = useTheme();
@@ -52,12 +53,11 @@ export default function AdminItemsPage() {
       toast.error('Failed to update availability');
     }
   };
-
   const filtered = items.filter((i) =>
     i.name.toLowerCase().includes(search.toLowerCase())
   );
-
   return (
+  
     <div>
       <div className="flex items-center justify-between mb-8 flex-wrap gap-4">
         <div>
@@ -116,7 +116,12 @@ export default function AdminItemsPage() {
                         isDark ? 'bg-gray-800' : 'bg-gray-100'
                       }`}>
                         {item.image ? (
-                          <img src={item.image} alt={item.name} className="w-full h-full object-cover" />
+                          <img
+                            src={resolvePublicUrl(item.image)}
+                            alt={item.name}
+                            referrerPolicy="no-referrer"
+                            className="w-full h-full object-cover"
+                          />
                         ) : (
                           item.category?.icon || '🍽️'
                         )}

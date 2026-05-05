@@ -1,7 +1,14 @@
 import axios from 'axios';
 
+/** Dev: Vite proxies `/api`. Production (Vercel): set `VITE_API_URL` to your hosted API, e.g. https://your-api.railway.app/api */
+const apiBase = (() => {
+  const v = import.meta.env.VITE_API_URL;
+  if (v && String(v).trim()) return String(v).trim().replace(/\/$/, '');
+  return '/api';
+})();
+
 const api = axios.create({
-  baseURL: '/api',
+  baseURL: apiBase,
   headers: { 'Content-Type': 'application/json' },
 });
 

@@ -30,8 +30,9 @@ export default function MenuPage() {
 
   // Filter locally for instant UX
   const filtered = items.filter((item) => {
+    const catId = item.category?._id ?? item.category;
     const matchCat =
-      activeCategory === 'all' || item.category?._id === activeCategory;
+      activeCategory === 'all' || String(catId) === String(activeCategory);
     const matchSearch =
       !searchTerm ||
       item.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
